@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BAROFIX · Política de privacidad</title>
+<meta name="description" content="Política de privacidad de BAROFIX (RDRP Studio).">
+<link rel="icon" type="image/png" href="img/icono.png">
+<link rel="canonical" href="https://rdrp-studio.github.io/barofix-web/privacidad.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+  :root{
+    --ocean:#160C06; --panel:#2A1A0E; --line:rgba(217,167,63,.18);
+    --text:#F3E9D2; --mute:#CBB794; --dim:#9C8A6A; --cyan:#E0B04F; --amber:#F0C86A;
+    --f-display:'Fraunces',Georgia,serif;
+    --f-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --f-mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+    color-scheme:dark;
+    padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;background:var(--ocean);color:var(--text);font-family:var(--f-body);font-size:17px;line-height:1.65}
+  a{color:var(--cyan)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rgba(22,12,6,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav .wrap{max-width:1180px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:11px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--text)}
+  .brand img{width:40px;height:40px;border-radius:10px;object-fit:cover}
+  .brand span{font-family:var(--f-display);font-weight:800;font-size:24px;letter-spacing:.03em}
+  .right{display:flex;align-items:center;gap:14px}
+  .back{color:var(--mute);text-decoration:none;font-weight:600;font-size:15px}
+  .back:hover{color:var(--text)}
+  .lang{position:relative}
+  .lang-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;color:var(--mute);font-weight:600;font-size:14px;border:1px solid var(--line)}
+  .flag{display:inline-flex;border-radius:3px;overflow:hidden;line-height:0}
+  .lang-menu{position:absolute;top:calc(100% + 8px);right:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px;min-width:180px;box-shadow:0 20px 40px rgba(0,0,0,.5);z-index:35}
+  .lang-menu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:11px;width:100%;box-sizing:border-box;padding:9px 11px;border-radius:8px;font-size:14.5px;color:var(--text)}
+  .lang-menu button:hover,.lang-menu button[aria-current="true"]{background:rgba(217,167,63,.14)}
+  main{padding-block:56px 72px}
+  .eyebrow{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:12px}
+  h1{font-family:var(--f-display);font-weight:800;font-size:clamp(34px,5vw,50px);line-height:1.08;margin:0 0 12px;text-wrap:balance}
+  .updated{font-family:var(--f-mono);font-size:13px;color:var(--dim)}
+  .summary{margin:30px 0 8px;padding:22px 24px;background:var(--panel);border:1px solid var(--line);border-radius:16px;font-size:19px;font-weight:600}
+  h2{font-family:var(--f-display);font-weight:700;font-size:25px;line-height:1.15;margin:40px 0 10px;text-wrap:balance}
+  p{margin:0 0 12px;color:var(--mute)}
+  p strong{color:var(--text)}
+  ul{margin:0 0 12px;padding-left:22px;color:var(--mute)}
+  li{margin:4px 0}
+  .contact{font-family:var(--f-mono);font-size:15px;color:var(--text);user-select:all}
+  footer{border-top:1px solid var(--line)}
+  footer .wrap{max-width:1180px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:26px;font-size:14px;color:var(--dim)}
+  @media (max-width:480px){.lang-btn .lname{display:none}.brand span{font-size:21px}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="img/icono.png" alt="" width="40" height="40"><span>BAROFIX</span></a>
+    <div class="right">
+      <a class="back" href="index.html" data-t="back">← Volver</a>
+      <div class="lang">
+        <button class="lang-btn" id="lang-btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="flag" id="lang-flag"></span><span class="lname" id="lang-name">Español</span></button>
+        <div class="lang-menu" id="lang-menu" hidden></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="doc"></main>
+
+<footer><div class="wrap"><span>© 2026 RDRP Studio · BAROFIX</span><a href="index.html" data-t="back" style="color:var(--mute)">← Volver</a></div></footer>
+
+<script>
+(function(){
+var EMAIL = "delrosalr@gmail.com";
+var P = {
+ "es": {
+  "_name": "Español",
+  "title": "BAROFIX · Política de privacidad",
+  "back": "← Volver",
+  "eyebrow": "BAROFIX · RDRP Studio",
+  "h1": "Política de privacidad",
+  "updated": "Última actualización: 4 de noviembre de 2026",
+  "summary": "BAROFIX no recoge, guarda en servidores ni transmite ningún dato personal.",
+  "s": [
+   [
+    "Quién es el responsable",
+    "<p>BAROFIX es un barógrafo para Android desarrollado por <strong>RDRP Studio</strong>. Para cualquier cuestión sobre privacidad puedes escribir a la dirección de contacto que aparece al final.</p>"
+   ],
+   [
+    "Funciona sin conexión",
+    "<p>BAROFIX no pide permiso de acceso a internet, así que no puede enviar datos a ningún servidor.</p>"
+   ],
+   [
+    "Qué datos guarda",
+    "<p>Solo las lecturas de presión de los últimos 60 días y tus ajustes (unidades, alarmas, calibración, idioma). Se guardan únicamente en tu teléfono y se borran al desinstalar la app. No recoge nombres, correos, ubicación, identificadores del dispositivo ni datos de uso.</p>"
+   ],
+   [
+    "Exportar datos",
+    "<p>Si exportas el historial a CSV o a imagen, el archivo lo compartes tú con la app que elijas. BAROFIX no lo envía a ningún sitio.</p>"
+   ],
+   [
+    "Permisos",
+    "<ul><li><strong>Notificaciones:</strong> para el aviso de registro y las alarmas de presión.</li><li><strong>Servicio en primer plano y arranque:</strong> para seguir registrando con la pantalla apagada y tras reiniciar el móvil.</li><li><strong>Dispositivos cercanos (Bluetooth):</strong> solo si usas el sensor Bluetooth de BAROFIX. El emparejamiento lo hace el sistema y no da acceso a tu ubicación.</li><li><strong>USB:</strong> solo si conectas el sensor externo por cable.</li></ul><p>BAROFIX no pide acceso a la ubicación, la cámara, el micrófono ni los contactos.</p>"
+   ],
+   [
+    "Publicidad y analítica",
+    "<p>BAROFIX no muestra publicidad ni incluye herramientas de analítica o de seguimiento de terceros.</p>"
+   ],
+   [
+    "Compra en Google Play",
+    "<p>La compra de la app la gestiona Google Play. RDRP Studio no recibe tus datos de pago; Google los trata según su propia política de privacidad.</p>"
+   ],
+   [
+    "Menores",
+    "<p>BAROFIX no está dirigida específicamente a menores y no recoge datos de usuarios de ninguna edad.</p>"
+   ],
+   [
+    "Esta web",
+    "<p>Esta web no usa cookies ni analítica. Solo guarda en tu navegador el idioma que eliges. Las fuentes tipográficas se cargan desde Google Fonts.</p>"
+   ],
+   [
+    "Cambios en esta política",
+    "<p>Si esta política cambia, la nueva versión se publicará en esta misma página con la fecha de última actualización.</p>"
+   ],
+   [
+    "Contacto",
+    "<p>Para cualquier pregunta sobre esta política:</p>"
+   ]
+  ]
+ },
+ "en": {
+  "_name": "English",
+  "title": "BAROFIX · Privacy policy",
+  "back": "← Back",
+  "eyebrow": "BAROFIX · RDRP Studio",
+  "h1": "Privacy policy",
+  "updated": "Last updated: 4 November 2026",
+  "summary": "BAROFIX does not collect, store on servers or transmit any personal data.",
+  "s": [
+   [
+    "Who is responsible",
+    "<p>BAROFIX is a barograph for Android developed by <strong>RDRP Studio</strong>. For any privacy question you can write to the contact address at the end of this page.</p>"
+   ],
+   [
+    "It works offline",
+    "<p>BAROFIX does not ask for internet access, so it cannot send data to any server.</p>"
+   ],
+   [
+    "What data it keeps",
+    "<p>Only the pressure readings from the last 60 days and your settings (units, alarms, calibration, language). They are stored only on your phone and are deleted when you uninstall the app. It does not collect names, email addresses, location, device identifiers or usage data.</p>"
+   ],
+   [
+    "Exporting data",
+    "<p>If you export the history to CSV or an image, you share the file yourself with the app you choose. BAROFIX does not send it anywhere.</p>"
+   ],
+   [
+    "Permissions",
+    "<ul><li><strong>Notifications:</strong> for the recording notice and pressure alarms.</li><li><strong>Foreground service and start at boot:</strong> to keep recording with the screen off and after restarting the phone.</li><li><strong>Nearby devices (Bluetooth):</strong> only if you use the BAROFIX Bluetooth sensor. Pairing is done by the system and gives no access to your location.</li><li><strong>USB:</strong> only if you connect the external sensor by cable.</li></ul><p>BAROFIX does not ask for access to your location, camera, microphone or contacts.</p>"
+   ],
+   [
+    "Advertising and analytics",
+    "<p>BAROFIX shows no advertising and includes no third-party analytics or tracking tools.</p>"
+   ],
+   [
+    "Purchase on Google Play",
+    "<p>The purchase of the app is handled by Google Play. RDRP Studio does not receive your payment details; Google processes them under its own privacy policy.</p>"
+   ],
+   [
+    "Children",
+    "<p>BAROFIX is not specifically aimed at children and collects no data from users of any age.</p>"
+   ],
+   [
+    "This website",
+    "<p>This website uses no cookies or analytics. It only stores the language you choose in your browser. Fonts are loaded from Google Fonts.</p>"
+   ],
+   [
+    "Changes to this policy",
+    "<p>If this policy changes, the new version will be published on this page with the date of the last update.</p>"
+   ],
+   [
+    "Contact",
+    "<p>For any question about this policy:</p>"
+   ]
+  ]
+ },
+ "de": {
+  "_name": "Deutsch",
+  "title": "BAROFIX · Datenschutzerklärung",
+  "back": "← Zurück",
+  "eyebrow": "BAROFIX · RDRP Studio",
+  "h1": "Datenschutzerklärung",
+  "updated": "Zuletzt aktualisiert: 4. November 2026",
+  "summary": "BAROFIX erhebt keine personenbezogenen Daten, speichert keine auf Servern und überträgt keine.",
+  "s": [
+   [
+    "Verantwortlicher",
+    "<p>BAROFIX ist ein Barograph für Android, entwickelt von <strong>RDRP Studio</strong>. Bei Fragen zum Datenschutz schreiben Sie an die Kontaktadresse am Ende dieser Seite.</p>"
+   ],
+   [
+    "Funktioniert offline",
+    "<p>BAROFIX fragt nicht nach Internetzugriff und kann daher keine Daten an Server senden.</p>"
+   ],
+   [
+    "Welche Daten gespeichert werden",
+    "<p>Nur die Luftdruckwerte der letzten 60 Tage und Ihre Einstellungen (Einheiten, Alarme, Kalibrierung, Sprache). Sie bleiben ausschließlich auf Ihrem Handy und werden beim Deinstallieren gelöscht. Es werden keine Namen, E-Mail-Adressen, Standorte, Gerätekennungen oder Nutzungsdaten erhoben.</p>"
+   ],
+   [
+    "Daten exportieren",
+    "<p>Wenn Sie den Verlauf als CSV oder Bild exportieren, teilen Sie die Datei selbst mit der App Ihrer Wahl. BAROFIX sendet sie nirgendwohin.</p>"
+   ],
+   [
+    "Berechtigungen",
+    "<ul><li><strong>Benachrichtigungen:</strong> für den Aufzeichnungshinweis und die Druckalarme.</li><li><strong>Vordergrunddienst und Start beim Hochfahren:</strong> damit die Aufzeichnung bei ausgeschaltetem Bildschirm und nach einem Neustart weiterläuft.</li><li><strong>Geräte in der Nähe (Bluetooth):</strong> nur wenn Sie den Bluetooth-Sensor von BAROFIX nutzen. Das Koppeln übernimmt das System, ohne Zugriff auf Ihren Standort.</li><li><strong>USB:</strong> nur wenn Sie den externen Sensor per Kabel anschließen.</li></ul><p>BAROFIX fragt nicht nach Standort, Kamera, Mikrofon oder Kontakten.</p>"
+   ],
+   [
+    "Werbung und Analyse",
+    "<p>BAROFIX zeigt keine Werbung und enthält keine Analyse- oder Tracking-Werkzeuge von Dritten.</p>"
+   ],
+   [
+    "Kauf bei Google Play",
+    "<p>Den Kauf der App wickelt Google Play ab. RDRP Studio erhält keine Zahlungsdaten; Google verarbeitet sie nach eigener Datenschutzerklärung.</p>"
+   ],
+   [
+    "Kinder",
+    "<p>BAROFIX richtet sich nicht speziell an Kinder und erhebt von Nutzern keines Alters Daten.</p>"
+   ],
+   [
+    "Diese Website",
+    "<p>Diese Website verwendet keine Cookies und keine Analyse. Sie speichert in Ihrem Browser nur die gewählte Sprache. Die Schriften werden von Google Fonts geladen.</p>"
+   ],
+   [
+    "Änderungen",
+    "<p>Ändert sich diese Erklärung, wird die neue Fassung auf dieser Seite mit dem Datum der letzten Aktualisierung veröffentlicht.</p>"
+   ],
+   [
+    "Kontakt",
+    "<p>Bei Fragen zu dieser Erklärung:</p>"
+   ]
+  ]
+ },
+ "fr": {
+  "_name": "Français",
+  "title": "BAROFIX · Politique de confidentialité",
+  "back": "← Retour",
+  "eyebrow": "BAROFIX · RDRP Studio",
+  "h1": "Politique de confidentialité",
+  "updated": "Dernière mise à jour : 4 novembre 2026",
+  "summary": "BAROFIX ne collecte, ne stocke sur des serveurs ni ne transmet aucune donnée personnelle.",
+  "s": [
+   [
+    "Responsable",
+    "<p>BAROFIX est un barographe pour Android développé par <strong>RDRP Studio</strong>. Pour toute question de confidentialité, écrivez à l'adresse de contact indiquée en bas de page.</p>"
+   ],
+   [
+    "Fonctionne hors ligne",
+    "<p>BAROFIX ne demande pas d'accès à internet : il ne peut donc envoyer aucune donnée à un serveur.</p>"
+   ],
+   [
+    "Données conservées",
+    "<p>Uniquement les mesures de pression des 60 derniers jours et vos réglages (unités, alarmes, étalonnage, langue). Elles restent sur votre téléphone et sont effacées à la désinstallation. Aucun nom, e-mail, position, identifiant d'appareil ni donnée d'utilisation n'est collecté.</p>"
+   ],
+   [
+    "Exporter les données",
+    "<p>Si vous exportez l'historique en CSV ou en image, c'est vous qui partagez le fichier avec l'application de votre choix. BAROFIX ne l'envoie nulle part.</p>"
+   ],
+   [
+    "Autorisations",
+    "<ul><li><strong>Notifications :</strong> pour l'avis d'enregistrement et les alarmes de pression.</li><li><strong>Service au premier plan et démarrage :</strong> pour continuer d'enregistrer écran éteint et après un redémarrage.</li><li><strong>Appareils à proximité (Bluetooth) :</strong> seulement si vous utilisez le capteur Bluetooth de BAROFIX. L'association est faite par le système et ne donne pas accès à votre position.</li><li><strong>USB :</strong> seulement si vous branchez le capteur externe par câble.</li></ul><p>BAROFIX ne demande pas l'accès à la position, à l'appareil photo, au micro ni aux contacts.</p>"
+   ],
+   [
+    "Publicité et statistiques",
+    "<p>BAROFIX n'affiche aucune publicité et n'inclut aucun outil tiers de statistiques ou de suivi.</p>"
+   ],
+   [
+    "Achat sur Google Play",
+    "<p>L'achat de l'application est géré par Google Play. RDRP Studio ne reçoit pas vos données de paiement ; Google les traite selon sa propre politique de confidentialité.</p>"
+   ],
+   [
+    "Mineurs",
+    "<p>BAROFIX ne s'adresse pas spécifiquement aux mineurs et ne collecte de données sur aucun utilisateur, quel que soit son âge.</p>"
+   ],
+   [
+    "Ce site",
+    "<p>Ce site n'utilise ni cookies ni statistiques. Il enregistre seulement dans votre navigateur la langue choisie. Les polices sont chargées depuis Google Fonts.</p>"
+   ],
+   [
+    "Modifications",
+    "<p>Si cette politique change, la nouvelle version sera publiée sur cette page avec la date de dernière mise à jour.</p>"
+   ],
+   [
+    "Contact",
+    "<p>Pour toute question sur cette politique :</p>"
+   ]
+  ]
+ },
+ "it": {
+  "_name": "Italiano",
+  "title": "BAROFIX · Informativa sulla privacy",
+  "back": "← Indietro",
+  "eyebrow": "BAROFIX · RDRP Studio",
+  "h1": "Informativa sulla privacy",
+  "updated": "Ultimo aggiornamento: 4 novembre 2026",
+  "summary": "BAROFIX non raccoglie, non salva su server e non trasmette alcun dato personale.",
+  "s": [
+   [
+    "Titolare",
+    "<p>BAROFIX è un barografo per Android sviluppato da <strong>RDRP Studio</strong>. Per qualsiasi domanda sulla privacy puoi scrivere all'indirizzo di contatto in fondo alla pagina.</p>"
+   ],
+   [
+    "Funziona offline",
+    "<p>BAROFIX non chiede l'accesso a internet, quindi non può inviare dati a nessun server.</p>"
+   ],
+   [
+    "Quali dati conserva",
+    "<p>Solo le letture di pressione degli ultimi 60 giorni e le tue impostazioni (unità, allarmi, calibrazione, lingua). Restano solo sul telefono e si cancellano disinstallando l'app. Non raccoglie nomi, e-mail, posizione, identificativi del dispositivo né dati d'uso.</p>"
+   ],
+   [
+    "Esportare i dati",
+    "<p>Se esporti lo storico in CSV o immagine, sei tu a condividere il file con l'app che scegli. BAROFIX non lo invia da nessuna parte.</p>"
+   ],
+   [
+    "Permessi",
+    "<ul><li><strong>Notifiche:</strong> per l'avviso di registrazione e gli allarmi di pressione.</li><li><strong>Servizio in primo piano e avvio:</strong> per continuare a registrare a schermo spento e dopo il riavvio.</li><li><strong>Dispositivi nelle vicinanze (Bluetooth):</strong> solo se usi il sensore Bluetooth di BAROFIX. L'associazione la fa il sistema e non dà accesso alla tua posizione.</li><li><strong>USB:</strong> solo se colleghi il sensore esterno via cavo.</li></ul><p>BAROFIX non chiede l'accesso a posizione, fotocamera, microfono o contatti.</p>"
+   ],
+   [
+    "Pubblicità e analisi",
+    "<p>BAROFIX non mostra pubblicità e non include strumenti di analisi o tracciamento di terzi.</p>"
+   ],
+   [
+    "Acquisto su Google Play",
+    "<p>L'acquisto dell'app è gestito da Google Play. RDRP Studio non riceve i tuoi dati di pagamento; Google li tratta secondo la propria informativa.</p>"
+   ],
+   [
+    "Minori",
+    "<p>BAROFIX non è rivolta specificamente ai minori e non raccoglie dati di utenti di alcuna età.</p>"
+   ],
+   [
+    "Questo sito",
+    "<p>Questo sito non usa cookie né analisi. Salva nel browser solo la lingua che scegli. I caratteri vengono caricati da Google Fonts.</p>"
+   ],
+   [
+    "Modifiche",
+    "<p>Se questa informativa cambia, la nuova versione sarà pubblicata in questa pagina con la data dell'ultimo aggiornamento.</p>"
+   ],
+   [
+    "Contatto",
+    "<p>Per qualsiasi domanda su questa informativa:</p>"
+   ]
+  ]
+ },
+ "pt": {
+  "_name": "Português",
+  "title": "BAROFIX · Política de privacidade",
+  "back": "← Voltar",
+  "eyebrow": "BAROFIX · RDRP Studio",
+  "h1": "Política de privacidade",
+  "updated": "Última atualização: 4 de novembro de 2026",
+  "summary": "O BAROFIX não recolhe, não guarda em servidores nem transmite nenhum dado pessoal.",
+  "s": [
+   [
+    "Responsável",
+    "<p>O BAROFIX é um barógrafo para Android desenvolvido pela <strong>RDRP Studio</strong>. Para qualquer questão sobre privacidade pode escrever para o endereço de contacto no fim desta página.</p>"
+   ],
+   [
+    "Funciona sem ligação",
+    "<p>O BAROFIX não pede acesso à internet, por isso não pode enviar dados para nenhum servidor.</p>"
+   ],
+   [
+    "Que dados guarda",
+    "<p>Apenas as leituras de pressão dos últimos 60 dias e as suas definições (unidades, alarmes, calibração, idioma). Ficam só no seu telemóvel e são apagadas ao desinstalar a app. Não recolhe nomes, e-mails, localização, identificadores do dispositivo nem dados de utilização.</p>"
+   ],
+   [
+    "Exportar dados",
+    "<p>Se exportar o histórico para CSV ou imagem, é o próprio utilizador que partilha o ficheiro com a app que escolher. O BAROFIX não o envia para lado nenhum.</p>"
+   ],
+   [
+    "Permissões",
+    "<ul><li><strong>Notificações:</strong> para o aviso de registo e os alarmes de pressão.</li><li><strong>Serviço em primeiro plano e arranque:</strong> para continuar a registar com o ecrã desligado e depois de reiniciar.</li><li><strong>Dispositivos próximos (Bluetooth):</strong> só se usar o sensor Bluetooth do BAROFIX. O emparelhamento é feito pelo sistema e não dá acesso à sua localização.</li><li><strong>USB:</strong> só se ligar o sensor externo por cabo.</li></ul><p>O BAROFIX não pede acesso à localização, câmara, microfone nem contactos.</p>"
+   ],
+   [
+    "Publicidade e análise",
+    "<p>O BAROFIX não mostra publicidade nem inclui ferramentas de análise ou de seguimento de terceiros.</p>"
+   ],
+   [
+    "Compra no Google Play",
+    "<p>A compra da app é gerida pelo Google Play. A RDRP Studio não recebe os seus dados de pagamento; a Google trata-os segundo a sua própria política de privacidade.</p>"
+   ],
+   [
+    "Menores",
+    "<p>O BAROFIX não se destina especificamente a menores e não recolhe dados de utilizadores de nenhuma idade.</p>"
+   ],
+   [
+    "Este site",
+    "<p>Este site não usa cookies nem análise. Só guarda no navegador o idioma que escolher. Os tipos de letra são carregados do Google Fonts.</p>"
+   ],
+   [
+    "Alterações",
+    "<p>Se esta política mudar, a nova versão será publicada nesta página com a data da última atualização.</p>"
+   ],
+   [
+    "Contacto",
+    "<p>Para qualquer pergunta sobre esta política:</p>"
+   ]
+  ]
+ }
+};
+var FLAGS = {
+  es:'<svg width="20" height="14" viewBox="0 0 30 20"><rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/></svg>',
+  en:'<svg width="20" height="14" viewBox="0 0 30 20"><rect width="30" height="20" fill="#00247d"/><path d="M0,0 L30,20 M30,0 L0,20" stroke="#fff" stroke-width="4"/><path d="M0,0 L30,20 M30,0 L0,20" stroke="#cf142b" stroke-width="2"/><path d="M15,0 V20 M0,10 H30" stroke="#fff" stroke-width="6"/><path d="M15,0 V20 M0,10 H30" stroke="#cf142b" stroke-width="3"/></svg>',
+  de:'<svg width="20" height="14" viewBox="0 0 30 20"><rect width="30" height="6.67" fill="#000"/><rect y="6.67" width="30" height="6.67" fill="#DD0000"/><rect y="13.33" width="30" height="6.67" fill="#FFCE00"/></svg>',
+  fr:'<svg width="20" height="14" viewBox="0 0 30 20"><rect width="10" height="20" fill="#0055A4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#EF4135"/></svg>',
+  it:'<svg width="20" height="14" viewBox="0 0 30 20"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#CE2B37"/></svg>',
+  pt:'<svg width="20" height="14" viewBox="0 0 30 20"><rect width="30" height="20" fill="#DA291C"/><rect width="12" height="20" fill="#046A38"/><circle cx="12" cy="10" r="4" fill="#FFCC00" stroke="#046A38" stroke-width="0.6"/></svg>'
+};
+var LANGS=["es","en","de","fr","it","pt"], menu=document.getElementById("lang-menu"), btn=document.getElementById("lang-btn");
+LANGS.forEach(function(l){
+  var b=document.createElement("button"); b.type="button"; b.dataset.code=l;
+  b.innerHTML='<span class="flag">'+FLAGS[l]+'</span><span>'+P[l]._name+'</span>';
+  b.addEventListener("click",function(){ setLang(l,true); menu.hidden=true; btn.setAttribute("aria-expanded","false"); });
+  menu.appendChild(b);
+});
+btn.addEventListener("click",function(e){ e.stopPropagation(); menu.hidden=!menu.hidden; btn.setAttribute("aria-expanded",String(!menu.hidden)); });
+document.addEventListener("click",function(e){ if(!menu.hidden && !menu.contains(e.target)) menu.hidden=true; });
+document.addEventListener("keydown",function(e){ if(e.key==="Escape") menu.hidden=true; });
+
+function setLang(l,remember){
+  if(!P[l]) l="es"; var t=P[l];
+  document.documentElement.lang=l; document.title=t.title;
+  var h='<div class="eyebrow">'+t.eyebrow+'</div><h1>'+t.h1+'</h1><div class="updated">'+t.updated+'</div><div class="summary">'+t.summary+'</div>';
+  t.s.forEach(function(x){ h+='<h2>'+x[0]+'</h2>'+x[1]; });
+  h+='<p class="contact">'+EMAIL+'</p><p>RDRP Studio</p>';
+  document.getElementById("doc").innerHTML=h;
+  document.querySelectorAll("[data-t]").forEach(function(el){ el.textContent=t[el.getAttribute("data-t")]; });
+  document.getElementById("lang-flag").innerHTML=FLAGS[l];
+  document.getElementById("lang-name").textContent=t._name;
+  menu.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-current",String(b.dataset.code===l)); });
+  if(remember){ try{ localStorage.setItem("barofix-lang",l); }catch(e){} }
+}
+var start=null;
+var q=(location.hash||"").replace("#","");
+if(LANGS.indexOf(q)>=0) start=q;
+if(!start){ try{ start=localStorage.getItem("barofix-lang"); }catch(e){} }
+if(!start){ var n=(navigator.languages&&navigator.languages[0])||navigator.language||"es"; start=n.slice(0,2).toLowerCase(); }
+setLang(LANGS.indexOf(start)>=0?start:"es",false);
+})();
+</script>
+</body>
+</html>

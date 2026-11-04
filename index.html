@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="BAROFIX convierte tu móvil en un barógrafo marino: registra la presión de forma continua, dibuja la traza en un tambor clásico, calcula la tendencia en 3 horas y avisa de las caídas bruscas. Sin conexión, en 6 idiomas, con sensor externo DIY.">
+<meta property="og:title" content="BAROFIX · Barógrafo marino">
+<meta property="og:description" content="BAROFIX convierte tu móvil en un barógrafo marino: registra la presión de forma continua, dibuja la traza en un tambor clásico, calcula la tendencia en 3 horas y avisa de las caídas bruscas. Sin conexión, en 6 idiomas, con sensor externo DIY.">
+<meta property="og:image" content="https://rdrp-studio.github.io/barofix-web/img/og.jpg">
+<meta property="og:url" content="https://rdrp-studio.github.io/barofix-web/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://rdrp-studio.github.io/barofix-web/">
+<link rel="icon" type="image/png" href="img/icono.png">
+<link rel="apple-touch-icon" href="img/icono.png">
+<title>BAROFIX</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style>
+<style>
+  /* Layout: el camarote de un velero clásico. Madera oscura, latón y papel de barógrafo; la tinta azul de la traza como acento. */
+  :root{
+    --wood:#160C06; --wood2:#21130A; --panel:#2A1A0E;
+    --line:rgba(217,167,63,.18);
+    --brass:#D9A73F; --brass2:#F0C86A;
+    --cream:#F3E9D2; --mute:#CBB794; --dim:#9C8A6A;
+    --paper:#FBF7EE; --ink:#26306B;
+    --f-display:'Fraunces',Georgia,'Times New Roman',serif;
+    --f-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --f-mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+    color-scheme:dark;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:76px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--wood);color:var(--cream);font-family:var(--f-body);font-size:17px;line-height:1.6;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--wood)}
+  h1,h2,h3{font-family:var(--f-display);font-weight:700;line-height:1.08;margin:0;text-wrap:balance;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+  h2{font-size:clamp(30px,4vw,44px)}
+  h3{font-size:21px}
+  p{margin:0}
+  a{color:var(--brass2)}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--brass2);outline-offset:3px;border-radius:6px}
+  img{max-width:100%;height:auto;display:block}
+  .wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .band{padding-block:92px}
+  .band.alt{background:var(--wood2);border-block:1px solid var(--line)}
+  .eyebrow{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);margin-bottom:14px}
+  .lead{font-size:18px;color:var(--mute);max-width:62ch;margin-top:16px}
+  .head{max-width:760px;margin-bottom:46px}
+
+  .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rgba(22,12,6,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:11px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--brass)}
+  .brand img{width:40px;height:40px;border-radius:10px;object-fit:cover}
+  .brand span{font-family:var(--f-body);font-weight:700;font-size:22px;letter-spacing:.14em}
+  .links{display:flex;align-items:center;gap:20px}
+  .links>a{color:var(--mute);text-decoration:none;font-size:15px;font-weight:600}
+  .links>a:hover{color:var(--cream)}
+  .links .cta{color:var(--wood);background:var(--brass);padding:8px 16px;border-radius:100px;font-weight:700}
+  .lang{position:relative}
+  .lang-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;color:var(--mute);font-weight:600;font-size:14px;border:1px solid var(--line)}
+  .lang-btn:hover{color:var(--cream)}
+  .flag{display:inline-flex;border-radius:3px;overflow:hidden;line-height:0}
+  .lang-menu{position:absolute;top:calc(100% + 8px);right:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px;min-width:180px;box-shadow:0 20px 40px rgba(0,0,0,.5);z-index:35}
+  .lang-menu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:11px;width:100%;box-sizing:border-box;padding:9px 11px;border-radius:8px;font-size:14.5px;color:var(--cream)}
+  .lang-menu button:hover,.lang-menu button[aria-current="true"]{background:rgba(217,167,63,.14)}
+
+  .hero{padding-block:72px 84px;background:radial-gradient(ellipse at 75% 30%,rgba(217,167,63,.12),transparent 60%)}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:12.5px;font-weight:600;letter-spacing:.06em;color:var(--brass);border:1px solid var(--line);border-radius:100px;padding:7px 14px;margin-bottom:22px}
+  .badge i{width:8px;height:8px;border-radius:50%;background:var(--brass);box-shadow:0 0 10px var(--brass)}
+  .hero h1{font-size:clamp(40px,5.6vw,66px);font-weight:800}
+  .hero h1 em{font-style:normal;color:var(--brass)}
+  .hero p.sub{font-size:19px;color:var(--mute);margin-top:22px;max-width:56ch}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .play{display:inline-flex;align-items:center;gap:12px;background:var(--cream);color:var(--wood);text-decoration:none;padding:11px 20px;border-radius:12px;font-weight:700}
+  .play small{display:block;font-size:11px;font-weight:600;opacity:.7;line-height:1.1}
+  .play b{font-size:19px;line-height:1.15}
+  .ghost{display:inline-flex;align-items:center;padding:13px 20px;border-radius:12px;border:1px solid var(--line);color:var(--cream);text-decoration:none;font-weight:600}
+  .ghost:hover{border-color:var(--brass)}
+  .stats{display:flex;flex-wrap:wrap;gap:30px;margin-top:40px}
+  .stat b{display:block;font-family:var(--f-display);font-size:36px;color:var(--brass);line-height:1}
+  .stat span{font-size:14px;color:var(--dim)}
+  .hero-media{position:relative;justify-self:center;width:min(100%,500px);padding-bottom:40px}
+  .hero-photo{width:100%;aspect-ratio:1;object-fit:cover;border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.55);border:1px solid var(--line)}
+  .hero-phone{position:absolute;right:-26px;bottom:0;width:42%;filter:drop-shadow(0 22px 34px rgba(0,0,0,.6))}
+
+  .feats{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:16px}
+  .feat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .feat .n{font-family:var(--f-mono);font-size:12px;color:var(--brass);margin-bottom:10px}
+  .feat h3{font-size:20px;margin-bottom:8px}
+  .feat p{color:var(--mute);font-size:15.5px}
+
+  .shots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+  figure{margin:0}
+  .shot{all:unset;cursor:zoom-in;display:block;border-radius:14px}
+  .shot img{width:100%;filter:drop-shadow(0 16px 24px rgba(0,0,0,.5));transition:transform .2s}
+  .shot:hover img{transform:translateY(-4px)}
+  figcaption{text-align:center;font-size:14px;color:var(--mute);margin-top:12px;font-weight:600}
+
+  .sensor{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .bul{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+  .bul li{display:flex;gap:12px;color:var(--mute);font-size:16px}
+  .bul li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--brass);margin-top:9px;flex:none}
+  .bul b{color:var(--cream);font-weight:600}
+  .paper{background:var(--paper);border-radius:16px;padding:14px;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+  .paper + .paper{margin-top:16px}
+  .boxes{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+  .downloads{margin-top:56px}
+  .downloads h3{font-size:26px;margin-bottom:18px}
+  .dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+  .dl a{display:flex;gap:14px;align-items:flex-start;text-decoration:none;color:var(--cream);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;transition:border-color .2s,transform .2s}
+  .dl a:hover{border-color:var(--brass);transform:translateY(-2px)}
+  .dl .ic{flex:none;width:44px;height:44px;border-radius:10px;background:rgba(217,167,63,.14);color:var(--brass);display:grid;place-items:center;font-family:var(--f-mono);font-size:11.5px;font-weight:700}
+  .dl b{display:block;font-size:16px}
+  .dl span{display:block;color:var(--dim);font-size:14px;margin-top:2px}
+  .dl a.all{border-color:rgba(217,167,63,.45)}
+  .note{margin-top:22px;font-size:14px;color:var(--dim);max-width:80ch}
+
+  .faq{max-width:860px;display:flex;flex-direction:column;gap:12px}
+  details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 20px}
+  summary{cursor:pointer;font-weight:600;font-size:17px;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--brass);font-size:22px;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--mute);padding-bottom:16px}
+
+  .cta-box{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px;background:linear-gradient(135deg,var(--panel),#3A220F);border:1px solid var(--line);border-radius:22px;padding:42px}
+  .cta-box p{color:var(--mute);margin-top:10px}
+  .cta-side{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .cta-side small{color:var(--dim);font-family:var(--f-mono);font-size:12px}
+
+  footer{border-top:1px solid var(--line)}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;padding-block:26px;font-size:14px;color:var(--dim)}
+  footer .l{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  footer img{width:28px;height:28px;border-radius:7px;object-fit:cover}
+  footer a{color:var(--mute)}
+
+  .viewer{position:fixed;inset:0;z-index:50;background:rgba(10,6,3,.93);display:flex;align-items:center;justify-content:center;padding:24px}
+  .viewer img{max-height:92vh;width:auto}
+  .viewer button{all:unset;cursor:pointer;position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:18px;color:var(--cream);font-weight:600;border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+
+  @media (max-width:980px){
+    .hero .wrap,.sensor{grid-template-columns:1fr}
+    .shots{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
+  @media (max-width:760px){
+    .links>a:not(.cta){display:none}
+    .band{padding-block:64px}
+    .hero-phone{right:0}
+    .cta-box{padding:28px}
+  }
+  @media (max-width:480px){
+    .lang-btn .lname{display:none}
+    .shots{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .brand span{font-size:19px}
+  }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/icono.png" alt="" width="40" height="40"><span>BAROFIX</span></a>
+    <nav class="links" aria-label="Secciones">
+      <a href="#funciones" data-i18n="nav_feat">Funciones</a>
+      <a href="#capturas" data-i18n="nav_shots">Capturas</a>
+      <a href="#sensor" data-i18n="nav_sensor">Sensor DIY</a>
+      <a href="#faq" data-i18n="nav_faq">Preguntas</a>
+      <div class="lang">
+        <button class="lang-btn" id="lang-btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="flag" id="lang-flag"></span><span class="lname" id="lang-name">Español</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="lang-menu" id="lang-menu" hidden></div>
+      </div>
+      <a class="cta" href="https://play.google.com/store/apps/details?id=com.rdrp.barofix" target="_blank" rel="noopener" data-i18n="nav_cta">Descargar</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="badge"><i aria-hidden="true"></i><span data-i18n="hero_badge">Barógrafo marino · sin conexión · 6 idiomas</span></span>
+        <h1 data-i18n-html="hero_h1">El barógrafo de a bordo, <em>en tu móvil</em>.</h1>
+        <p class="sub" data-i18n="hero_p">BAROFIX registra la presión atmosférica día y noche y la dibuja en un tambor como el de los barógrafos de latón de siempre. Mira la tendencia de las últimas 3 horas, recibe un aviso si la presión cae deprisa y sabe hacia dónde queda la borrasca.</p>
+        <div class="actions">
+          <a class="play" href="https://play.google.com/store/apps/details?id=com.rdrp.barofix" target="_blank" rel="noopener">
+            <svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path d="M1 1.5v25l13-12.5z" fill="#2E7D32"/><path d="M1 1.5l17 9.6-4 3.9z" fill="#43A047"/><path d="M1 26.5l13-12.5 4 3.9z" fill="#C62828"/><path d="M18 11.1l6 3.4c.9.5.9 1.4 0 1.9l-6 3.4-4-4z" fill="#F9A825"/></svg>
+            <span><small data-i18n="play_small">Disponible en</small><b>Google Play</b></span>
+          </a>
+          <a class="ghost" href="#funciones" data-i18n="hero_more">Ver funciones</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>48 h</b><span data-i18n="st1">de traza en el tambor</span></div>
+          <div class="stat"><b>60 d</b><span data-i18n="st2">de historial guardado</span></div>
+          <div class="stat"><b>3 h</b><span data-i18n="st3">para la tendencia oficial</span></div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img class="hero-photo" src="img/barografo.webp" data-i18n-alt="hero_alt" alt="Barógrafo de latón sobre madera ante un mar de tormenta" width="1024" height="1024">
+        <img class="hero-phone" data-img="barografo" src="img/es/barografo.webp" alt="" width="560" height="1174">
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="funciones">
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow" data-i18n="feat_eyebrow">Qué hace</div>
+        <h2 data-i18n="feat_h2">Todo lo que hacía el barógrafo del puente, y algo más.</h2>
+        <p class="lead" data-i18n="feat_p">Usa el barómetro del móvil o un sensor externo, y sigue registrando con la pantalla apagada.</p>
+      </div>
+      <div class="feats">
+        <div class="feat"><div class="n">01</div><h3 data-i18n="f1">Registro continuo</h3><p data-i18n="f1d">Una lectura por minuto en segundo plano, incluso con la pantalla apagada y después de reiniciar el móvil.</p></div>
+        <div class="feat"><div class="n">02</div><h3 data-i18n="f2">Tambor de 12, 24 o 48 h</h3><p data-i18n="f2d">La traza de tinta sobre papel milimetrado. Toca para ampliarla.</p></div>
+        <div class="feat"><div class="n">03</div><h3 data-i18n="f3">Tendencia en 3 horas</h3><p data-i18n="f3d">Estable, subiendo o bajando, en la misma ventana de 3 horas que usan los partes meteorológicos.</p></div>
+        <div class="feat"><div class="n">04</div><h3 data-i18n="f4">Alarmas de temporal</h3><p data-i18n="f4d">Aviso si la presión baja más de lo que tú eliges en 3 horas (por defecto 3 y 6 hPa).</p></div>
+        <div class="feat"><div class="n">05</div><h3 data-i18n="f5">¿Dónde está la baja?</h3><p data-i18n="f5d">Con la brújula y la ley de Buys-Ballot: apunta hacia donde viene el viento y te dice en qué sector queda la borrasca.</p></div>
+        <div class="feat"><div class="n">06</div><h3 data-i18n="f6">Esfera aneroide</h3><p data-i18n="f6d">Con aguja de referencia para ver cuánto ha cambiado desde que la fijaste. La escala se ajusta a tu altitud.</p></div>
+        <div class="feat"><div class="n">07</div><h3 data-i18n="f7">Historial de 60 días</h3><p data-i18n="f7d">Con zoom, máximas y mínimas. Exporta a CSV o imagen, o recorta los datos que no quieras.</p></div>
+        <div class="feat"><div class="n">08</div><h3 data-i18n="f8">Widget</h3><p data-i18n="f8d">La presión y la tendencia en la pantalla de inicio, sin abrir la app.</p></div>
+        <div class="feat"><div class="n">09</div><h3 data-i18n="f9">Calibración QNH</h3><p data-i18n="f9d">Ajusta el sensor con la presión a nivel del mar de una fuente oficial: capitanía, estación o METAR.</p></div>
+        <div class="feat"><div class="n">10</div><h3 data-i18n="f10">Detecta los cambios de altitud</h3><p data-i18n="f10d">Si subes una montaña o cambias de puerto en coche, la tendencia no da una falsa alarma.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="capturas">
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow" data-i18n="shots_eyebrow">Capturas</div>
+        <h2 data-i18n="shots_h2">Un instrumento de latón, en la palma de la mano.</h2>
+      </div>
+      <div class="shots">
+        <figure><button class="shot" type="button"><img data-img="barografo" src="img/es/barografo.webp" alt="" width="560" height="1174" loading="lazy"></button><figcaption data-i18n="c1">Barógrafo</figcaption></figure>
+        <figure><button class="shot" type="button"><img data-img="esfera" src="img/es/esfera.webp" alt="" width="560" height="1174" loading="lazy"></button><figcaption data-i18n="c2">Esfera</figcaption></figure>
+        <figure><button class="shot" type="button"><img data-img="baja" src="img/es/baja.webp" alt="" width="560" height="1174" loading="lazy"></button><figcaption data-i18n="c3">¿Dónde está la baja?</figcaption></figure>
+        <figure><button class="shot" type="button"><img data-img="historial" src="img/es/historial.webp" alt="" width="560" height="1174" loading="lazy"></button><figcaption data-i18n="c4">Historial</figcaption></figure>
+        <figure><button class="shot" type="button"><img data-img="ajustes" src="img/es/ajustes.webp" alt="" width="560" height="1174" loading="lazy"></button><figcaption data-i18n="c5">Sensor y calibración</figcaption></figure>
+        <figure><button class="shot" type="button"><img data-img="ajustes_alarmas" src="img/es/ajustes_alarmas.webp" alt="" width="560" height="1174" loading="lazy"></button><figcaption data-i18n="c6">Alarmas y batería</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="sensor">
+    <div class="wrap">
+      <div class="sensor">
+        <div>
+          <div class="eyebrow" data-i18n="sen_eyebrow">Sensor externo · hazlo tú</div>
+          <h2 data-i18n="sen_h2">¿Tu móvil no tiene barómetro? Constrúyelo por menos de 10 €.</h2>
+          <p class="lead" data-i18n="sen_p">Muchas tablets y algunos móviles no llevan barómetro. Con una placa ESP32-C3 SuperMini, un módulo BMP280 y una cajita impresa en 3D tienes un sensor que BAROFIX lee por USB o por Bluetooth. Por Bluetooth puede quedarse fijo en la cabina, alimentado por cualquier cargador, y dar datos a varios móviles a la vez.</p>
+          <ul class="bul">
+            <li><span data-i18n-html="sen_l1"><b>Dos placas y cuatro cables:</b> ESP32-C3 SuperMini y GY-BMP280 de 3,3 V.</span></li>
+            <li><span data-i18n-html="sen_l2"><b>Firmware abierto</b> para Arduino IDE: USB y Bluetooth en el mismo programa.</span></li>
+            <li><span data-i18n-html="sen_l3"><b>Caja imprimible</b> de 40,5 × 21,8 × 10,8 mm, sin tornillos ni soportes.</span></li>
+            <li><span data-i18n-html="sen_l4"><b>Gratis:</b> guía, código y diseños para descargar y modificar.</span></li>
+          </ul>
+        </div>
+        <div>
+          <div class="paper"><img src="img/esquema.svg" data-i18n-alt="wiring_alt" alt="Esquema de conexiones entre el BMP280 y la ESP32-C3: VCC a 3.3, GND a G, SDA a 4 y SCL a 3" width="820" height="600"></div>
+          <div class="paper boxes"><img src="img/caja_base.webp" data-i18n-alt="box_alt" alt="Base y tapa de la caja impresa en 3D" width="900" height="592"><img src="img/caja_tapa.webp" alt="" width="900" height="491"></div>
+        </div>
+      </div>
+      <div class="downloads">
+        <h3 data-i18n="dl_h3">Descargas</h3>
+        <div class="dl">
+          <a id="pdf-link" href="descargas/BAROFIX_Sensor_DIY_ES.pdf" download><span class="ic">PDF</span><span><b data-i18n="dl_pdf">Guía de montaje (PDF)</b><span data-i18n="dl_pdf_d">Materiales, esquema, firmware, impresión, montaje y conexión con BAROFIX.</span></span></a>
+          <a href="descargas/barofix_sensor.ino" download><span class="ic">INO</span><span><b data-i18n="dl_ino">Firmware (.ino)</b><span data-i18n="dl_ino_d">Para Arduino IDE · ESP32-C3 · v2.1 · licencia MIT.</span></span></a>
+          <a href="descargas/barofix_sensor_base.stl" download><span class="ic">STL</span><span><b data-i18n="dl_base">Caja · base (.stl)</b><span data-i18n="dl_stl_d">PLA o PETG · capa 0,2 mm · sin soportes · CC BY 4.0.</span></span></a>
+          <a href="descargas/barofix_sensor_tapa.stl" download><span class="ic">STL</span><span><b data-i18n="dl_tapa">Caja · tapa (.stl)</b><span data-i18n="dl_stl_d">PLA o PETG · capa 0,2 mm · sin soportes · CC BY 4.0.</span></span></a>
+          <a class="all" href="descargas/barofix_sensor_diy.zip" download><span class="ic">ZIP</span><span><b data-i18n="dl_zip">Todo en un ZIP</b><span data-i18n="dl_zip_d">Guía en 6 idiomas, firmware y las dos piezas de la caja.</span></span></a>
+        </div>
+        <p class="note" data-i18n="sen_note">Proyecto DIY sin garantía: no es un instrumento certificado. Firmware con licencia MIT; caja y guía con licencia CC BY 4.0.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="faq">
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow" data-i18n="faq_eyebrow">Preguntas frecuentes</div>
+        <h2 data-i18n="faq_h2">Antes de soltar amarras.</h2>
+      </div>
+      <div class="faq">
+        <details><summary data-i18n="q1">¿Necesita conexión a internet?</summary><p data-i18n="a1">No. BAROFIX no pide permiso de internet: todo funciona en el móvil, en alta mar o en el fondeadero.</p></details>
+        <details><summary data-i18n="q2">¿Cómo sé si mi móvil tiene barómetro?</summary><p data-i18n="a2">Instálala y abre Ajustes → Sensor. Si tu móvil no tiene barómetro, BAROFIX te lo dice y te ofrece usar el sensor externo por USB o Bluetooth.</p></details>
+        <details><summary data-i18n="q3">¿Gasta mucha batería?</summary><p data-i18n="a3">Poco. Con el barómetro del móvil, las lecturas llegan por lotes y el procesador apenas se despierta. Con un sensor externo el consumo es algo mayor; conviene tener el móvil cargando.</p></details>
+        <details><summary data-i18n="q4">¿Funciona en tierra o en montaña?</summary><p data-i18n="a4">Sí. La esfera ajusta su escala a la presión de tu altitud y la app detecta los cambios de altitud para no confundirlos con un cambio de tiempo.</p></details>
+        <details><summary data-i18n="q5">¿Hace falta calibrarla?</summary><p data-i18n="a5">Para seguir la tendencia, no: lo que importa es cuánto cambia la presión. Para ver la presión a nivel del mar, calíbrala una vez con el QNH de una fuente oficial.</p></details>
+        <details><summary data-i18n="q6">¿Por qué se para el registro en algunos móviles?</summary><p data-i18n="a6">Algunos fabricantes (OnePlus, Oppo, Xiaomi, Samsung…) cierran las apps en segundo plano para ahorrar batería. En Ajustes → Batería, BAROFIX te explica cómo evitarlo en tu móvil.</p></details>
+        <details><summary data-i18n="q7">¿Cuánto cuesta?</summary><p data-i18n="a7">Pago único en Google Play. Sin suscripción, sin publicidad y sin compras dentro de la app.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" style="padding-block:64px">
+    <div class="wrap">
+      <div class="cta-box">
+        <div><h2 data-i18n="cta_h2">Lleva el barógrafo del puente en el bolsillo.</h2><p data-i18n="cta_p">Disponible en Google Play para Android. Empieza a registrar en cuanto la abres.</p></div>
+        <div class="cta-side">
+          <a class="play" href="https://play.google.com/store/apps/details?id=com.rdrp.barofix" target="_blank" rel="noopener">
+            <svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path d="M1 1.5v25l13-12.5z" fill="#2E7D32"/><path d="M1 1.5l17 9.6-4 3.9z" fill="#43A047"/><path d="M1 26.5l13-12.5 4 3.9z" fill="#C62828"/><path d="M18 11.1l6 3.4c.9.5.9 1.4 0 1.9l-6 3.4-4-4z" fill="#F9A825"/></svg>
+            <span><small data-i18n="play_small">Disponible en</small><b>Google Play</b></span>
+          </a>
+          <small>RDRP Studio · com.rdrp.barofix</small>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="l"><img src="img/icono.png" alt="" width="28" height="28"><span>© 2026 RDRP Studio · BAROFIX</span></div>
+    <div class="l"><span data-i18n="foot_tag">Barógrafo marino para Android</span><a href="privacidad.html" data-i18n="foot_privacy">Política de privacidad</a></div>
+  </div>
+</footer>
+<div class="viewer" id="viewer" hidden>
+  <button type="button" id="viewer-close" data-i18n="close">Cerrar</button>
+  <img id="viewer-img" src="" alt="">
+</div>
+<script src="i18n.js"></script>
+<script>
+(function(){
+  var T = window.BAROFIX_I18N, LANGS = ["es","en","de","fr","it","pt"];
+  var FLAGS = {
+    es:'<svg width="20" height="14" viewBox="0 0 30 20"><rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/></svg>',
+    en:'<svg width="20" height="14" viewBox="0 0 30 20"><rect width="30" height="20" fill="#00247d"/><path d="M0,0 L30,20 M30,0 L0,20" stroke="#fff" stroke-width="4"/><path d="M0,0 L30,20 M30,0 L0,20" stroke="#cf142b" stroke-width="2"/><path d="M15,0 V20 M0,10 H30" stroke="#fff" stroke-width="6"/><path d="M15,0 V20 M0,10 H30" stroke="#cf142b" stroke-width="3"/></svg>',
+    de:'<svg width="20" height="14" viewBox="0 0 30 20"><rect width="30" height="6.67" fill="#000"/><rect y="6.67" width="30" height="6.67" fill="#DD0000"/><rect y="13.33" width="30" height="6.67" fill="#FFCE00"/></svg>',
+    fr:'<svg width="20" height="14" viewBox="0 0 30 20"><rect width="10" height="20" fill="#0055A4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#EF4135"/></svg>',
+    it:'<svg width="20" height="14" viewBox="0 0 30 20"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#CE2B37"/></svg>',
+    pt:'<svg width="20" height="14" viewBox="0 0 30 20"><rect width="30" height="20" fill="#DA291C"/><rect width="12" height="20" fill="#046A38"/><circle cx="12" cy="10" r="4" fill="#FFCC00" stroke="#046A38" stroke-width="0.6"/></svg>'
+  };
+  var menu = document.getElementById("lang-menu"), btn = document.getElementById("lang-btn");
+  LANGS.forEach(function(l){
+    var b = document.createElement("button");
+    b.type = "button"; b.dataset.code = l;
+    b.innerHTML = '<span class="flag">' + FLAGS[l] + '</span><span>' + T[l]._name + '</span>';
+    b.addEventListener("click", function(){ setLang(l, true); closeMenu(); });
+    menu.appendChild(b);
+  });
+  function closeMenu(){ menu.hidden = true; btn.setAttribute("aria-expanded","false"); }
+  btn.addEventListener("click", function(e){ e.stopPropagation(); menu.hidden = !menu.hidden; btn.setAttribute("aria-expanded", String(!menu.hidden)); });
+  document.addEventListener("click", function(e){ if (!menu.hidden && !menu.contains(e.target)) closeMenu(); });
+  function setLang(l, remember){
+    if (!T[l]) l = "es";
+    var t = T[l];
+    document.documentElement.lang = l;
+    document.title = t._title;
+    document.querySelector('meta[name="description"]').setAttribute("content", t.meta_desc);
+    document.querySelectorAll("[data-i18n]").forEach(function(el){ var k = el.getAttribute("data-i18n"); if (t[k] != null) el.textContent = t[k]; });
+    document.querySelectorAll("[data-i18n-html]").forEach(function(el){ var k = el.getAttribute("data-i18n-html"); if (t[k] != null) el.innerHTML = t[k]; });
+    document.querySelectorAll("[data-i18n-alt]").forEach(function(el){ var k = el.getAttribute("data-i18n-alt"); if (t[k] != null) el.alt = t[k]; });
+    document.querySelectorAll("img[data-img]").forEach(function(el){ el.src = "img/" + l + "/" + el.getAttribute("data-img") + ".webp"; });
+    document.getElementById("pdf-link").href = "descargas/BAROFIX_Sensor_DIY_" + l.toUpperCase() + ".pdf";
+    document.getElementById("lang-flag").innerHTML = FLAGS[l];
+    document.getElementById("lang-name").textContent = t._name;
+    menu.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-current", String(b.dataset.code === l)); });
+    if (remember) { try { localStorage.setItem("barofix-lang", l); } catch(e){} }
+  }
+  var start = null;
+  try { start = localStorage.getItem("barofix-lang"); } catch(e){}
+  if (!start) {
+    var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "es";
+    start = nav.slice(0,2).toLowerCase();
+  }
+  setLang(LANGS.indexOf(start) >= 0 ? start : "es", false);
+  var v = document.getElementById("viewer"), vi = document.getElementById("viewer-img"), last = null;
+  function closeV(){ v.hidden = true; vi.src = ""; if (last) last.focus(); }
+  document.querySelectorAll(".shot").forEach(function(b){
+    b.addEventListener("click", function(){
+      var img = b.querySelector("img"); last = b;
+      vi.src = img.src; vi.alt = img.alt; v.hidden = false;
+      document.getElementById("viewer-close").focus();
+    });
+  });
+  v.addEventListener("click", closeV);
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") { if (!v.hidden) closeV(); closeMenu(); } });
+})();
+</script>
+</body>
+</html>

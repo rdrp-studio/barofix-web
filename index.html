@@ -75,6 +75,8 @@
   .play{display:inline-flex;align-items:center;gap:12px;background:var(--cream);color:var(--wood);text-decoration:none;padding:11px 20px;border-radius:12px;font-weight:700}
   .play small{display:block;font-size:11px;font-weight:600;opacity:.7;line-height:1.1}
   .play b{font-size:19px;line-height:1.15}
+  .play.as{background:#000;color:#fff;cursor:default}
+  .play.as img{width:26px;height:26px;border-radius:6px}
   .ghost{display:inline-flex;align-items:center;padding:13px 20px;border-radius:12px;border:1px solid var(--line);color:var(--cream);text-decoration:none;font-weight:600}
   .ghost:hover{border-color:var(--brass)}
   .stats{display:flex;flex-wrap:wrap;gap:30px;margin-top:40px}
@@ -186,6 +188,7 @@
             <svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path d="M1 1.5v25l13-12.5z" fill="#2E7D32"/><path d="M1 1.5l17 9.6-4 3.9z" fill="#43A047"/><path d="M1 26.5l13-12.5 4 3.9z" fill="#C62828"/><path d="M18 11.1l6 3.4c.9.5.9 1.4 0 1.9l-6 3.4-4-4z" fill="#F9A825"/></svg>
             <span><small data-i18n="play_small">Disponible en</small><b>Google Play</b></span>
           </a>
+          <span class="play as"><img src="img/appstore.png" alt="" width="26" height="26"><span><small data-i18n="as_small">Próximamente en</small><b>App Store</b></span></span>
           <a class="ghost" href="#funciones" data-i18n="hero_more">Ver funciones</a>
         </div>
         <div class="stats">
@@ -286,7 +289,7 @@
         <details><summary data-i18n="q4">¿Funciona en tierra o en montaña?</summary><p data-i18n="a4">Sí. La esfera ajusta su escala a la presión de tu altitud y la app detecta los cambios de altitud para no confundirlos con un cambio de tiempo.</p></details>
         <details><summary data-i18n="q5">¿Hace falta calibrarla?</summary><p data-i18n="a5">Para seguir la tendencia, no: lo que importa es cuánto cambia la presión. Para ver la presión a nivel del mar, calíbrala una vez con el QNH de una fuente oficial.</p></details>
         <details><summary data-i18n="q6">¿Por qué se para el registro en algunos móviles?</summary><p data-i18n="a6">Algunos fabricantes (OnePlus, Oppo, Xiaomi, Samsung…) cierran las apps en segundo plano para ahorrar batería. En Ajustes → Batería, BAROFIX te explica cómo evitarlo en tu móvil.</p></details>
-        <details><summary data-i18n="q7">¿Cuánto cuesta?</summary><p data-i18n="a7">Pago único en Google Play. Sin suscripción, sin publicidad y sin compras dentro de la app.</p></details>
+        <details><summary data-i18n="q7">¿Cuánto cuesta?</summary><p data-i18n="a7">Pago único en Google Play y App Store. Sin suscripción, sin publicidad y sin compras dentro de la app.</p></details>
       </div>
     </div>
   </section>
@@ -294,12 +297,13 @@
   <section class="band alt" style="padding-block:64px">
     <div class="wrap">
       <div class="cta-box">
-        <div><h2 data-i18n="cta_h2">Lleva el barógrafo del puente en el bolsillo.</h2><p data-i18n="cta_p">Disponible en Google Play para Android. Empieza a registrar en cuanto la abres.</p></div>
+        <div><h2 data-i18n="cta_h2">Lleva el barógrafo del puente en el bolsillo.</h2><p data-i18n="cta_p">Disponible para Android e iOS. Empieza a registrar en cuanto la abres.</p></div>
         <div class="cta-side">
           <a class="play" href="https://play.google.com/store/apps/details?id=com.rdrp.barofix" target="_blank" rel="noopener">
             <svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path d="M1 1.5v25l13-12.5z" fill="#2E7D32"/><path d="M1 1.5l17 9.6-4 3.9z" fill="#43A047"/><path d="M1 26.5l13-12.5 4 3.9z" fill="#C62828"/><path d="M18 11.1l6 3.4c.9.5.9 1.4 0 1.9l-6 3.4-4-4z" fill="#F9A825"/></svg>
             <span><small data-i18n="play_small">Disponible en</small><b>Google Play</b></span>
           </a>
+          <span class="play as"><img src="img/appstore.png" alt="" width="26" height="26"><span><small data-i18n="as_small">Próximamente en</small><b>App Store</b></span></span>
           <small>RDRP Studio · com.rdrp.barofix</small>
         </div>
       </div>
@@ -309,7 +313,7 @@
 <footer>
   <div class="wrap">
     <div class="l"><img src="img/icono.png" alt="" width="28" height="28"><span>© 2026 RDRP Studio · BAROFIX</span></div>
-    <div class="l"><span data-i18n="foot_tag">Barógrafo marino para Android</span><a href="privacidad.html" data-i18n="foot_privacy">Política de privacidad</a></div>
+    <div class="l"><span data-i18n="foot_tag">Barógrafo marino para Android e iOS</span><a href="privacidad.html" data-i18n="foot_privacy">Política de privacidad</a></div>
   </div>
 </footer>
 <div class="viewer" id="viewer" hidden>

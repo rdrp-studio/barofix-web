@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="img/icono.png">
 <title>BAROFIX</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}.gp-badge{display:inline-block;line-height:0;text-decoration:none;vertical-align:middle}.gp-badge img{height:54px;width:auto;display:block}</style>
 <style>
   /* Layout: el camarote de un velero clásico. Madera oscura, latón y papel de barógrafo; la tinta azul de la traza como acento. */
   :root{
@@ -184,11 +184,7 @@
         <h1 data-i18n-html="hero_h1">El barógrafo de a bordo, <em>en tu móvil</em>.</h1>
         <p class="sub" data-i18n="hero_p">BAROFIX registra la presión atmosférica día y noche y la dibuja en un tambor como el de los barógrafos de latón de siempre. Mira la tendencia de las últimas 3 horas, recibe un aviso si la presión cae deprisa y sabe hacia dónde queda la borrasca.</p>
         <div class="actions">
-          <a class="play" href="https://play.google.com/store/apps/details?id=com.rdrp.barofix" target="_blank" rel="noopener">
-            <svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path d="M1 1.5v25l13-12.5z" fill="#2E7D32"/><path d="M1 1.5l17 9.6-4 3.9z" fill="#43A047"/><path d="M1 26.5l13-12.5 4 3.9z" fill="#C62828"/><path d="M18 11.1l6 3.4c.9.5.9 1.4 0 1.9l-6 3.4-4-4z" fill="#F9A825"/></svg>
-            <span><small data-i18n="play_small">Disponible en</small><b>Google Play</b></span>
-          </a>
-          <span class="play as"><img src="img/appstore.png" alt="" width="26" height="26"><span><small data-i18n="as_small">Próximamente en</small><b>App Store</b></span></span>
+          <a class="gp-badge" href="https://play.google.com/store/apps/details?id=com.rdrp.barofix" target="_blank" rel="noopener"><img data-gp src="img/badges/google-play-es.svg" alt="Google Play" width="182" height="54"></a>
           <a class="ghost" href="#funciones" data-i18n="hero_more">Ver funciones</a>
         </div>
         <div class="stats">
@@ -299,11 +295,7 @@
       <div class="cta-box">
         <div><h2 data-i18n="cta_h2">Lleva el barógrafo del puente en el bolsillo.</h2><p data-i18n="cta_p">Disponible para Android e iOS. Empieza a registrar en cuanto la abres.</p></div>
         <div class="cta-side">
-          <a class="play" href="https://play.google.com/store/apps/details?id=com.rdrp.barofix" target="_blank" rel="noopener">
-            <svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path d="M1 1.5v25l13-12.5z" fill="#2E7D32"/><path d="M1 1.5l17 9.6-4 3.9z" fill="#43A047"/><path d="M1 26.5l13-12.5 4 3.9z" fill="#C62828"/><path d="M18 11.1l6 3.4c.9.5.9 1.4 0 1.9l-6 3.4-4-4z" fill="#F9A825"/></svg>
-            <span><small data-i18n="play_small">Disponible en</small><b>Google Play</b></span>
-          </a>
-          <span class="play as"><img src="img/appstore.png" alt="" width="26" height="26"><span><small data-i18n="as_small">Próximamente en</small><b>App Store</b></span></span>
+          <a class="gp-badge" href="https://play.google.com/store/apps/details?id=com.rdrp.barofix" target="_blank" rel="noopener"><img data-gp src="img/badges/google-play-es.svg" alt="Google Play" width="182" height="54"></a>
           <small>RDRP Studio · com.rdrp.barofix</small>
         </div>
       </div>
@@ -347,6 +339,7 @@
     if (!T[l]) l = "es";
     var t = T[l];
     document.documentElement.lang = l;
+    document.querySelectorAll("img[data-gp]").forEach(function(el){ el.src = "img/badges/google-play-" + l + ".svg"; });
     document.title = t._title;
     document.querySelector('meta[name="description"]').setAttribute("content", t.meta_desc);
     document.querySelectorAll("[data-i18n]").forEach(function(el){ var k = el.getAttribute("data-i18n"); if (t[k] != null) el.textContent = t[k]; });
